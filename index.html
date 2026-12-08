@@ -4,111 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keychain Camera</title>
-<meta name="description" content="A keychain camera built in one day: ESP32-S3, OV2640 camera and a screen in a 3D-printed star case.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bowlby+One&family=Bungee&family=Rubik+Mono+One&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{
-  --yellow:#f3dc6b;--orange:#f28a2e;--red:#e8362d;--pink:#ef4fa6;--blue:#5bb4e5;--navy:#1f5b8a;--ink:#141210;--paper:#fbf8f0;
-  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;background:var(--yellow);background-image:var(--noise);background-blend-mode:multiply;background-size:300px;color:var(--ink);font:17px/1.5 "Special Elite",ui-monospace,monospace;overflow-x:clip}
-main{position:relative;max-width:1280px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 80px}
-
-/* ransom-note title */
-h1{margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,2vw,26px);font-weight:400}
-.word{display:flex;flex-wrap:nowrap;gap:4px}
-.l{display:inline-grid;place-items:center;width:clamp(34px,6.4vw,82px);height:clamp(46px,8.4vw,108px);font-size:clamp(30px,6vw,78px);line-height:1;
-   background-image:var(--noise);background-blend-mode:multiply;background-size:220px;box-shadow:2px 4px 6px rgba(0,0,0,.25);
-   clip-path:polygon(3% 2%,97% 0,100% 96%,1% 100%)}
-.l:nth-child(odd){transform:rotate(-4deg)}.l:nth-child(3n){transform:rotate(5deg) translateY(4px)}.l:nth-child(4n){transform:rotate(-1deg) translateY(-5px)}
-.c1{background-color:var(--orange);color:var(--ink);font-family:"Bowlby One"}
-.c2{background-color:var(--red);color:#fff;font-family:"Abril Fatface"}
-.c3{background-color:var(--paper);color:var(--ink);font-family:"Rubik Mono One"}
-.c4{background-color:var(--pink);color:#fff;font-family:"Bungee"}
-.c5{background-color:var(--ink);color:var(--yellow);font-family:"Abril Fatface"}
-.c6{background-color:var(--blue);color:var(--ink);font-family:"Bowlby One"}
-
-/* torn typewriter tape */
-.tape{display:inline-block;background:var(--paper);background-image:var(--noise);background-blend-mode:multiply;background-size:200px;padding:10px 22px 8px;font-size:clamp(16px,2vw,22px);
-  box-shadow:1px 3px 5px rgba(0,0,0,.2);
-  clip-path:polygon(0 8%,3% 0,7% 9%,12% 1%,18% 7%,25% 0,33% 6%,41% 1%,49% 8%,57% 0,64% 6%,72% 1%,80% 8%,88% 0,94% 7%,100% 2%,99% 93%,95% 100%,89% 92%,82% 99%,74% 93%,66% 100%,58% 94%,50% 100%,42% 92%,34% 99%,26% 93%,18% 100%,10% 93%,4% 100%,0 94%)}
-.sub{display:flex;justify-content:center;margin:clamp(18px,3vw,30px) 0 0}
-.sub .tape{transform:rotate(-2deg)}
-
-/* collage */
-.collage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;margin-top:clamp(24px,4vw,48px)}
+body{min-height:100vh;display:grid;align-items:center;background:#f1dc74 url(img/paper_yellow.jpg) center top/max(100vw,1500px) auto repeat-y;overflow-x:clip}
+.stage{position:relative;max-width:1300px;margin:0 auto;padding:clamp(50px,8vw,110px) max(4vw,16px) clamp(80px,10vw,140px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
 .shot{position:relative;margin:0}
-.shot img{display:block;width:100%;height:auto;filter:drop-shadow(4px 8px 10px rgba(0,0,0,.28))}
-.front{transform:rotate(-5deg);z-index:2;margin-right:-6%}
-.back{transform:rotate(4deg) translateY(18%);margin-left:-6%}
-.lab{position:absolute;font-size:clamp(13px,1.5vw,17px);padding:6px 14px 5px;white-space:nowrap;z-index:3}
-.front .lab{top:-6%;left:8%;transform:rotate(3deg)}
-.back .lab.a{top:-4%;right:10%;transform:rotate(-3deg)}
-.back .lab.b{bottom:-8%;left:6%;transform:rotate(2deg)}
-
-/* doodles */
-.dd{position:absolute;pointer-events:none;z-index:1}
-.dd svg{display:block;width:100%;height:100%;overflow:visible}
-.spin{animation:wob 7s ease-in-out infinite alternate}
-@keyframes wob{to{transform:rotate(14deg)}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
-.sm{display:none}
-
-.foot{display:flex;justify-content:center;margin-top:clamp(90px,14vw,170px)}
-.foot .tape{transform:rotate(1.5deg);max-width:62ch;text-align:center;line-height:1.6;padding:18px 28px}
-
+.shot>.cut{position:relative;z-index:2;display:block;width:100%;height:auto;filter:drop-shadow(3px 7px 9px rgba(60,40,0,.28))}
+.paper{position:absolute;z-index:1;left:-3%;top:-14%;width:106%;height:auto;transform:rotate(3deg);filter:drop-shadow(2px 5px 6px rgba(60,40,0,.22))}
+.tape{position:absolute;z-index:3;width:30%;height:auto;opacity:.92;filter:drop-shadow(1px 2px 2px rgba(60,40,0,.2))}
+.front{transform:rotate(-6deg);margin-right:-7%;z-index:2}
+.front .tape{top:-4%;left:2%;transform:rotate(-28deg)}
+.back{transform:rotate(5deg) translateY(30%);margin-left:-7%}
+.back .tape{top:2%;right:-2%;transform:rotate(32deg)}
+.dd{position:absolute;z-index:4;height:auto;pointer-events:none}
 @media(max-width:700px){
-  .collage{grid-template-columns:minmax(0,1fr);gap:46px}
-  .front{margin:0 4%}.back{margin:0 4%;transform:rotate(3deg)}
-  .foot{margin-top:56px}
-  .collage>.dd{display:none}
-  .collage .sm{display:block}
+  .stage{grid-template-columns:minmax(0,1fr);gap:clamp(40px,12vw,70px)}
+  .front{margin:0 3%}.back{margin:0 3%;transform:rotate(4deg)}
 }
 </style>
 </head>
 <body>
-<main>
-  <h1 aria-label="Keychain Camera">
-    <span class="word" aria-hidden="true"><span class="l c1">K</span><span class="l c3">E</span><span class="l c2">Y</span><span class="l c5">C</span><span class="l c4">H</span><span class="l c6">A</span><span class="l c3">I</span><span class="l c2">N</span></span>
-    <span class="word" aria-hidden="true"><span class="l c4">C</span><span class="l c1">A</span><span class="l c3">M</span><span class="l c5">E</span><span class="l c6">R</span><span class="l c2">A</span></span>
-  </h1>
-  <div class="sub"><span class="tape">built in one day, the day before my flight</span></div>
-
-  <section class="collage" aria-label="Photos of the keychain camera">
-    <figure class="shot front">
-      <img src="img/front.webp" alt="Front of the keychain camera: a colour screen mounted on a white 3D-printed star-shaped case with a battery pack and buttons" width="1126" height="702">
-      <span class="lab tape">the screen side</span>
-      <div class="dd sm spin" style="width:58px;height:58px;right:0;top:-16%"><svg viewBox="0 0 100 100"><path d="M50 50c3-4 9-1 8 5-1 8-12 10-17 3-7-9 0-22 12-22 15 0 23 17 15 30-9 15-32 15-41-1-11-19 3-42 25-42" fill="none" stroke="#e8362d" stroke-width="5" stroke-linecap="round"/></svg></div>
-      <div class="dd sm" style="width:26px;height:26px;left:2%;bottom:-6%"><svg viewBox="0 0 50 50"><path d="M25 2l6 16 17 1-13 11 5 17-15-10-15 10 5-17L2 19l17-1z" fill="#141210"/></svg></div>
-    </figure>
-    <figure class="shot back">
-      <img src="img/back.webp" alt="Back of the keychain camera: an ESP32-S3 board, an OV2640 camera module on a ribbon cable and a power converter board on the white star case" width="1251" height="777">
-      <span class="lab tape a">ESP32-S3 brain</span>
-      <span class="lab tape b">OV2640 camera</span>
-      <div class="dd sm spin" style="width:54px;height:54px;left:2%;top:-14%"><svg viewBox="0 0 100 100"><path d="M50 50c3-4 9-1 8 5-1 8-12 10-17 3-7-9 0-22 12-22 15 0 23 17 15 30-9 15-32 15-41-1-11-19 3-42 25-42" fill="none" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round"/></svg></div>
-      <div class="dd sm" style="width:20px;height:18px;right:8%;bottom:-8%"><svg viewBox="0 0 24 22"><path d="M12 20S2 13 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13z" fill="none" stroke="#e8362d" stroke-width="2.4"/></svg></div>
-    </figure>
-
-    <!-- doodles -->
-    <div class="dd spin" style="width:clamp(54px,7vw,90px);height:clamp(54px,7vw,90px);left:-1%;top:-14%"><svg viewBox="0 0 100 100"><path d="M50 50c3-4 9-1 8 5-1 8-12 10-17 3-7-9 0-22 12-22 15 0 23 17 15 30-9 15-32 15-41-1-11-19 3-42 25-42" fill="none" stroke="#e8362d" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="dd spin" style="width:clamp(60px,8vw,104px);height:clamp(60px,8vw,104px);right:1%;top:-22%"><svg viewBox="0 0 100 100"><path d="M50 50c3-4 9-1 8 5-1 8-12 10-17 3-7-9 0-22 12-22 15 0 23 17 15 30-9 15-32 15-41-1-11-19 3-42 25-42" fill="none" stroke="#2f7fc1" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="dd" style="width:clamp(28px,3.4vw,44px);height:clamp(28px,3.4vw,44px);left:44%;top:-18%"><svg viewBox="0 0 50 50"><path d="M25 2l6 16 17 1-13 11 5 17-15-10-15 10 5-17L2 19l17-1z" fill="#141210"/></svg></div>
-    <div class="dd hide-sm" style="width:34px;height:34px;left:4%;bottom:-6%"><svg viewBox="0 0 50 50"><path d="M25 2l6 16 17 1-13 11 5 17-15-10-15 10 5-17L2 19l17-1z" fill="#1f5b8a"/></svg></div>
-    <div class="dd hide-sm" style="width:70px;height:34px;right:4%;bottom:-30%"><svg viewBox="0 0 70 34"><path d="M3 20c6-14 12 12 18 0s12-14 18 0 12 12 18-2 8-8 10-4" fill="none" stroke="#7a2a6a" stroke-width="3.5" stroke-linecap="round"/></svg></div>
-    <div class="dd" style="width:clamp(58px,7vw,86px);height:clamp(58px,7vw,86px);left:40%;bottom:-30%"><svg viewBox="0 0 100 100"><path d="M50 50c3-4 9-1 8 5-1 8-12 10-17 3-7-9 0-22 12-22 15 0 23 17 15 30-9 15-32 15-41-1-11-19 3-42 25-42" fill="none" stroke="#f28a2e" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="dd" style="width:22px;height:20px;left:30%;top:-10%"><svg viewBox="0 0 24 22"><path d="M12 20S2 13 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13z" fill="none" stroke="#e8362d" stroke-width="2.4"/></svg></div>
-    <div class="dd" style="width:18px;height:16px;left:58%;top:-4%"><svg viewBox="0 0 24 22"><path d="M12 20S2 13 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13z" fill="none" stroke="#e8362d" stroke-width="2.4"/></svg></div>
-    <div class="dd hide-sm" style="width:20px;height:18px;left:22%;bottom:-20%"><svg viewBox="0 0 24 22"><path d="M12 20S2 13 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 6-10 13-10 13z" fill="none" stroke="#e8362d" stroke-width="2.4"/></svg></div>
-    <div class="dd" style="width:6px;height:30px;left:52%;top:-26%;background:var(--pink);transform:rotate(-24deg);border-radius:3px"></div>
-    <div class="dd hide-sm" style="width:6px;height:26px;left:14%;top:-20%;background:var(--pink);transform:rotate(30deg);border-radius:3px"></div>
-    <div class="dd hide-sm" style="width:6px;height:28px;right:18%;bottom:-16%;background:var(--pink);transform:rotate(-18deg);border-radius:3px"></div>
-  </section>
-
-  <div class="foot"><p class="tape">I skipped class, took my parts to the electronics lab, and soldered, 3D modelled and wired until midnight, with Rihanna on repeat. When it booted I screamed. Then I packed for my flight, noticed it looked a lot like a bomb, and left it at home.</p></div>
+<main class="stage" aria-label="Keychain camera, front and back">
+  <figure class="shot front">
+    <img class="paper" src="img/paper8_torn.png" alt="">
+    <img class="cut" src="img/front.webp" alt="Front of the keychain camera: a colour screen on a white 3D-printed star-shaped case" width="1067" height="643">
+    <img class="tape" src="img/title_tape0.png" alt="">
+    <img class="dd" src="img/spiral_red.png" alt="" style="width:11%;right:4%;top:-14%">
+    <img class="dd" src="img/star_purple.png" alt="" style="width:6%;left:16%;bottom:-6%;transform:rotate(12deg)">
+  </figure>
+  <figure class="shot back">
+    <img class="cut" src="img/back.webp" alt="Back of the keychain camera: ESP32-S3 board, OV2640 camera and power converter on the white star case" width="1192" height="718">
+    <img class="tape" src="img/title_tape2.png" alt="">
+    <img class="dd" src="img/spiral_blue.png" alt="" style="width:14%;left:-2%;bottom:-16%">
+    <img class="dd" src="img/star_blue.png" alt="" style="width:6%;right:14%;bottom:-8%;transform:rotate(-10deg)">
+    <img class="dd" src="img/star_grey.png" alt="" style="width:5%;left:40%;top:-12%">
+  </figure>
 </main>
 </body>
 </html>
