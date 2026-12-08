@@ -7,15 +7,17 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;display:grid;place-items:center;background:#f1d978 url(img/tall.jpg) center/cover;overflow-x:clip}
-/* 16:10 stage scales to fit the screen; the crayon doodle layer fills the two corners the photos leave free */
-.stage{position:relative;width:min(100vw,160vh);aspect-ratio:16/10;background:url(img/stage.jpg) center/100% 100% no-repeat}
-.shot{position:absolute;margin:0;width:47%}
+/* one background image covers the whole window (no second layer, so no seam); the doodles sit in the
+   top-right and bottom-left corners, the photos are pinned to the other two corners */
+body{min-height:100vh;background:#f1d978 url(img/stage.jpg) center/cover no-repeat;overflow-x:clip}
+.stage{position:relative;width:100vw;height:100vh}
+.shot{position:absolute;margin:0;width:min(47vw,75vh)}
 .shot>.cut{display:block;width:100%;height:auto;filter:drop-shadow(4px 9px 12px rgba(60,40,0,.3))}
-.front{left:2%;top:3%;transform:rotate(-4deg)}
-.back{right:2%;bottom:3%;transform:rotate(3deg)}
+.front{left:2vw;top:3vh;transform:rotate(-4deg)}
+.back{right:2vw;bottom:3vh;transform:rotate(3deg)}
 @media(max-width:700px),(max-aspect-ratio:1/1){
-  .stage{width:100%;aspect-ratio:auto;background:none;display:grid;gap:clamp(30px,8vw,60px);padding:50px 3%}
+  body{background-image:url(img/tall.jpg)}
+  .stage{width:100%;height:auto;min-height:100vh;display:grid;align-content:center;gap:clamp(30px,8vw,60px);padding:50px 3%}
   .shot{position:relative;width:auto;left:auto;right:auto;top:auto;bottom:auto}
 }
 </style>
