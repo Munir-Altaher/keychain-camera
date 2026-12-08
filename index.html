@@ -7,17 +7,17 @@
 <style>
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{min-height:100vh;background:#f1dc74 url(img/paper_yellow.jpg) center top/max(100vw,1500px) auto repeat-y;overflow-x:clip}
-.stage{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);padding:4vh 0}
-.shot{position:relative;margin:0;align-self:center}
-.shot>.cut{position:relative;z-index:2;display:block;width:100%;height:auto;filter:drop-shadow(3px 7px 9px rgba(60,40,0,.28))}
-.front{grid-area:1/1;justify-self:start;width:min(40vw,620px);margin-left:4vw;transform:rotate(-6deg)}
-.back{grid-area:2/2;justify-self:end;width:min(42vw,650px);margin-right:4vw;transform:rotate(5deg)}
+body{min-height:100vh;display:grid;place-items:center;background:#f1dc74 url(img/paper_yellow.jpg) center top/max(100vw,1500px) auto repeat-y;overflow-x:clip}
+/* stage keeps one shape and scales to fit the screen, so the photos always fill it */
+.stage{position:relative;width:min(100vw,165vh);aspect-ratio:16/10}
+.shot{position:absolute;margin:0;width:61%}
+.shot>.cut{position:relative;z-index:2;display:block;width:100%;height:auto;filter:drop-shadow(4px 9px 12px rgba(60,40,0,.3))}
+.front{left:1%;top:2%;transform:rotate(-5deg);z-index:1}
+.back{right:1%;bottom:2%;transform:rotate(4deg);z-index:2}
 .dd{position:absolute;z-index:4;height:auto;pointer-events:none}
-@media(max-width:700px){
-  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:clamp(40px,12vw,70px);padding:60px 0}
-  .front,.back{grid-area:auto;width:auto;justify-self:stretch;margin:0 6%}
-  .back{transform:rotate(4deg)}
+@media(max-width:700px),(max-aspect-ratio:1/1){
+  .stage{width:100%;aspect-ratio:auto;display:grid;gap:clamp(30px,8vw,60px);padding:50px 3%}
+  .shot{position:relative;width:auto;left:auto;right:auto;top:auto;bottom:auto}
 }
 </style>
 </head>
@@ -25,14 +25,11 @@ body{min-height:100vh;background:#f1dc74 url(img/paper_yellow.jpg) center top/ma
 <main class="stage" aria-label="Keychain camera, front and back">
   <figure class="shot front">
     <img class="cut" src="img/front.webp" alt="Front of the keychain camera: a colour screen on a white 3D-printed star-shaped case" width="1099" height="675">
-    <img class="dd" src="img/spiral_red.png" alt="" style="width:11%;right:2%;top:-10%">
-    <img class="dd" src="img/star_purple.png" alt="" style="width:6%;left:16%;bottom:-6%;transform:rotate(12deg)">
+    <img class="dd" src="img/star_purple.png" alt="" style="width:5%;left:14%;bottom:-2%;transform:rotate(12deg)">
   </figure>
   <figure class="shot back">
     <img class="cut" src="img/back.webp" alt="Back of the keychain camera: ESP32-S3 board, OV2640 camera and power converter on the white star case" width="1224" height="750">
-    <img class="dd" src="img/spiral_blue.png" alt="" style="width:14%;left:-4%;bottom:-14%">
-    <img class="dd" src="img/star_blue.png" alt="" style="width:6%;right:14%;bottom:-8%;transform:rotate(-10deg)">
-    <img class="dd" src="img/star_grey.png" alt="" style="width:5%;left:40%;top:-10%">
+    <img class="dd" src="img/star_blue.png" alt="" style="width:5%;right:12%;bottom:-2%;transform:rotate(-10deg)">
   </figure>
 </main>
 </body>
